@@ -17,3 +17,5 @@ Nas configurações deste repositório, crie o secret **PRIVATE_REPO_TOKEN** com
 Depois, execute o workflow **Publish Dgust Print installer** na aba Actions. O workflow está inicialmente apontado para a compilação validada #46353017057.
 
 Não publique tokens ou credenciais neste repositório.
+
+Última verificação de publicação: 2026-11-30.
