@@ -1,0 +1,40 @@
+name: Publish Dgust Print installer
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download installer from private build
+        uses: dawidd6/action-download-artifact@v6
+        with:
+          github_token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          repo: MilenaOliveira93/dgust-restaurant
+          run_id: 46353017057
+          name: dgust-print-windows-installer
+          path: dist
+          if_no_artifact_found: fail
+
+      - name: Verify installer
+        shell: bash
+        run: |
+          find dist -maxdepth 3 -type f -print
+          test -n "$(find dist -type f -name '*.exe' -print -quit)"
+
+      - name: Publish public release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.0
+          name: Dgust Print v0.1.0
+          body: |
+            Instalador oficial do Dgust Print para Windows x64.
+            O código-fonte do Dgust Restaurant permanece em repositório privado.
+          files: dist/**/*.exe
+          fail_on_unmatched_files: true
+          overwrite_files: true
